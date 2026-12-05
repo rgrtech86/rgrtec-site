@@ -1,0 +1,8 @@
+# Somente os arquivos do site sao versionados.
+/*
+!/.gitignore
+!/.htaccess
+!/index.html
+!/css/
+!/js/
+!/img/

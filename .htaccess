@@ -1,0 +1,2 @@
+# Hostinger (Apache/LiteSpeed): nao deixa ler a pasta do Git pela internet.
+RedirectMatch 404 /\.git
