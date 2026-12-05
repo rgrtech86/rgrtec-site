@@ -1,4 +1,5 @@
 // Preencha com os contatos da empresa.
+// E-mail: escreva o endereço entre as aspas; o link e o botão aparecem sozinhos.
 // WhatsApp: apenas números, com código do país e DDD (ex.: "5511999999999").
 const CONTATO = {
   whatsapp: "5511963553111",
@@ -30,16 +31,23 @@ document.querySelector("#formulario").addEventListener("submit", (evento) => {
     `Setor: ${dados.get("setor")}\n\n` +
     dados.get("mensagem");
 
-  if (CONTATO.whatsapp) {
-    window.open(`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
-    aviso.textContent = "Abrimos o WhatsApp. Confirme o envio por lá.";
-  } else if (CONTATO.email) {
+  if (evento.submitter?.value === "email") {
     const assunto = encodeURIComponent("Contato pelo site");
     window.location.href = `mailto:${CONTATO.email}?subject=${assunto}&body=${encodeURIComponent(texto)}`;
-    aviso.textContent = "Abrimos seu programa de e-mail. Confirme o envio por lá.";
+    aviso.textContent = `Abrindo seu programa de e-mail. Se nada abrir, escreva para ${CONTATO.email}.`;
   } else {
-    aviso.textContent = "O envio ainda não está disponível: o contato da empresa não foi configurado.";
+    window.open(`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    aviso.textContent = "Abrimos o WhatsApp. Confirme o envio por lá.";
   }
 });
+
+if (CONTATO.email) {
+  const item = document.querySelector("#contato-email");
+  const link = item.querySelector("a");
+  link.href = `mailto:${CONTATO.email}`;
+  link.textContent = CONTATO.email;
+  item.hidden = false;
+  document.querySelector("#botao-email").hidden = false;
+}
 
 document.querySelector("#ano").textContent = new Date().getFullYear();
