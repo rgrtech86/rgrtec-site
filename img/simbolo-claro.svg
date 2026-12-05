@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="72 77 998 998">
-  <path d="M435 101H706M809 143 1004 340M1045 439V712M1004 813 809 1008M706 1050H435M332 1008 139 813M96 712V439M139 340 332 143" fill="none" stroke="#a8842f" stroke-width="21" stroke-linecap="round"/>
-  <g fill="none"><circle cx="374" cy="101" r="19"/><circle cx="767" cy="101" r="19"/><circle cx="1045" cy="380" r="19"/><circle cx="1045" cy="773" r="19"/><circle cx="767" cy="1050" r="19"/><circle cx="374" cy="1050" r="19"/><circle cx="96" cy="773" r="19"/><circle cx="96" cy="380" r="19"/></g>
-  <path d="M522 524C456 454 400 376 400 306C400 236 470 212 571 212C672 212 742 236 742 306C742 376 694 449 640 503L500 646C444 707 374 790 374 866C374 940 462 963 571 963C680 963 767 940 767 866C767 791 693 703 621 627" fill="none" stroke="#0a1222" stroke-width="74"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <mask id="oito" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+      <rect width="200" height="200" fill="#fff"/>
+      <g fill="none" stroke-linejoin="round">
+        <path d="M100,100 C140,60 140,40 100,40 C60,40 60,60 100,100 C146,146 146,164 100,164 C54,164 54,146 100,100 Z" stroke="#000" stroke-width="22"/>
+        <line x1="86" y1="114" x2="114" y2="86" stroke="#fff" stroke-width="42"/>
+        <line x1="84" y1="116" x2="116" y2="84" stroke="#000" stroke-width="22"/>
+      </g>
+    </mask>
+  </defs>
+  <polygon points="183.15,65.56 134.44,16.85 65.56,16.85 16.85,65.56 16.85,134.44 65.56,183.15 134.44,183.15 183.15,134.44" fill="#0A1222" stroke="#0A1222" stroke-width="16" stroke-linejoin="round" mask="url(#oito)"/>
 </svg>

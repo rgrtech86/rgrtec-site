@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="71 88 1000 1000">
-  <rect x="71" y="88" width="1000" height="1000" rx="250" fill="#0A1222"/>
-  <path d="M522 524C456 454 400 376 400 306C400 236 470 212 571 212C672 212 742 236 742 306C742 376 694 449 640 503L500 646C444 707 374 790 374 866C374 940 462 963 571 963C680 963 767 940 767 866C767 791 693 703 621 627" fill="none" stroke="#D4AF6A" stroke-width="82"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <polygon points="183.15,65.56 134.44,16.85 65.56,16.85 16.85,65.56 16.85,134.44 65.56,183.15 134.44,183.15 183.15,134.44" fill="#0A1222" stroke="#0A1222" stroke-width="16" stroke-linejoin="round"/>
+  <g fill="none" stroke-linejoin="round">
+    <path d="M100,100 C140,60 140,40 100,40 C60,40 60,60 100,100 C146,146 146,164 100,164 C54,164 54,146 100,100 Z" stroke="#D4AF6A" stroke-width="24"/>
+    <line x1="86" y1="114" x2="114" y2="86" stroke="#0A1222" stroke-width="44"/>
+    <line x1="84" y1="116" x2="116" y2="84" stroke="#D4AF6A" stroke-width="24"/>
+  </g>
 </svg>
