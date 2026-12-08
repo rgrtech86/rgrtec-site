@@ -3,7 +3,7 @@
 // WhatsApp: apenas números, com código do país e DDD (ex.: "5511999999999").
 const CONTATO = {
   whatsapp: "5511963553111",
-  email: "",
+  email: "rgrtec@gmail.com",
 };
 
 const botaoMenu = document.querySelector(".menu-botao");
