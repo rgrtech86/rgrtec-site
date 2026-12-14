@@ -1,10 +1,23 @@
-// Preencha com os contatos da empresa.
-// E-mail: escreva o endereço entre as aspas; o link e o botão aparecem sozinhos.
-// WhatsApp: apenas números, com código do país e DDD (ex.: "5511999999999").
-const CONTATO = {
-  whatsapp: "5511963553111",
-  email: "rgrtec@gmail.com",
-};
+// Número do WhatsApp: apenas números, com código do país e DDD.
+const WHATSAPP = "5511963553111";
+
+// Chave do Web3Forms: entrega o formulário também por e-mail, sem mostrar o
+// endereço no site. É uma chave pública. Vazia = envia só pelo WhatsApp.
+const CHAVE_EMAIL = "5e22c02c-d8e7-4777-bce8-6b63e1ebcc9e";
+
+// No computador abre direto o WhatsApp Web; no celular, o aplicativo.
+const celular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+function linkWhatsApp(texto) {
+  const mensagem = encodeURIComponent(texto);
+  return celular
+    ? `https://wa.me/${WHATSAPP}?text=${mensagem}`
+    : `https://web.whatsapp.com/send?phone=${WHATSAPP}&text=${mensagem}`;
+}
+
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+  link.href = linkWhatsApp(new URL(link.href).searchParams.get("text") || "");
+});
 
 const botaoMenu = document.querySelector(".menu-botao");
 const menu = document.querySelector("#menu");
@@ -21,33 +34,48 @@ menu.addEventListener("click", (evento) => {
   }
 });
 
-document.querySelector("#formulario").addEventListener("submit", (evento) => {
+async function enviarPorEmail(dados) {
+  const contato = dados.get("contato");
+  const resposta = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      access_key: CHAVE_EMAIL,
+      subject: "Contato pelo site da RGRTEC",
+      email: contato.includes("@") ? contato : undefined,
+      Nome: dados.get("nome"),
+      Contato: contato,
+      Setor: dados.get("setor"),
+      Mensagem: dados.get("mensagem"),
+    }),
+  });
+  if (!(await resposta.json()).success) throw new Error("envio recusado");
+}
+
+document.querySelector("#formulario").addEventListener("submit", async (evento) => {
   evento.preventDefault();
 
   const dados = new FormData(evento.target);
+  if (dados.get("botcheck")) return; // campo invisível: só robôs marcam
+
   const aviso = document.querySelector("#aviso");
   const texto =
     `Olá, RGRTEC! Meu nome é ${dados.get("nome")}.\n` +
+    `Contato: ${dados.get("contato")}\n` +
     `Setor: ${dados.get("setor")}\n\n` +
     dados.get("mensagem");
 
-  if (evento.submitter?.value === "email") {
-    const assunto = encodeURIComponent("Contato pelo site");
-    window.location.href = `mailto:${CONTATO.email}?subject=${assunto}&body=${encodeURIComponent(texto)}`;
-    aviso.textContent = `Abrindo seu programa de e-mail. Se nada abrir, escreva para ${CONTATO.email}.`;
-  } else {
-    window.open(`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
-    aviso.textContent = "Abrimos o WhatsApp. Confirme o envio por lá.";
+  // O WhatsApp abre primeiro: depois de uma espera o navegador bloquearia a janela.
+  window.open(linkWhatsApp(texto), "_blank", "noopener");
+  aviso.textContent = "Abrimos o WhatsApp. Confirme o envio por lá.";
+
+  if (!CHAVE_EMAIL) return;
+  try {
+    await enviarPorEmail(dados);
+    aviso.textContent = "Recebemos sua mensagem por e-mail. Confirme também o envio no WhatsApp.";
+  } catch {
+    aviso.textContent = "O envio por e-mail falhou. Confirme o envio no WhatsApp.";
   }
 });
-
-if (CONTATO.email) {
-  const item = document.querySelector("#contato-email");
-  const link = item.querySelector("a");
-  link.href = `mailto:${CONTATO.email}`;
-  link.textContent = CONTATO.email;
-  item.hidden = false;
-  document.querySelector("#botao-email").hidden = false;
-}
 
 document.querySelector("#ano").textContent = new Date().getFullYear();

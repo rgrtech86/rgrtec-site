@@ -344,14 +344,14 @@
           <p class="chapeu">Fale conosco</p>
           <h2 class="titulo">Como podemos <em>te ajudar?</em></h2>
           <p>Não precisa saber termos técnicos. Quanto mais detalhes sobre a situação, melhor será nossa primeira resposta.</p>
-          <ul class="contatos">
-            <li>WhatsApp: <a href="https://wa.me/5511963553111" target="_blank" rel="noopener">(11) 96355-3111</a></li>
-            <li id="contato-email" hidden>E-mail: <a></a></li>
-          </ul>
         </div>
         <form id="formulario">
           <label for="nome">Nome</label>
           <input id="nome" name="nome" type="text" autocomplete="name" required>
+
+          <label for="contato-retorno">Seu telefone ou e-mail</label>
+          <input id="contato-retorno" name="contato" type="text" required>
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
 
           <label for="setor">Setor</label>
           <select id="setor" name="setor">
@@ -394,8 +394,7 @@
           <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
 
           <div class="botoes">
-            <button class="botao" type="submit" value="whatsapp">Enviar por WhatsApp</button>
-            <button id="botao-email" class="botao botao-claro" type="submit" value="email" hidden>Enviar por e-mail</button>
+            <button class="botao" type="submit">Enviar mensagem</button>
           </div>
           <p id="aviso" class="aviso" role="status"></p>
         </form>
@@ -427,7 +426,7 @@
       </div>
       <div>
         <h2>Contato</h2>
-        <a href="https://wa.me/5511963553111" target="_blank" rel="noopener">(11) 96355-3111</a>
+        <a href="https://wa.me/5511963553111" target="_blank" rel="noopener">WhatsApp</a>
         <a href="#contato">Enviar mensagem</a>
       </div>
     </div>
@@ -438,6 +437,6 @@
     <span>WhatsApp</span>
   </a>
 
-  <script src="js/main.js?v=0a5d7b62"></script>
+  <script src="js/main.js?v=68105be5"></script>
 </body>
 </html>
