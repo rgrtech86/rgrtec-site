@@ -1,2 +1,43 @@
-# Hostinger (Apache/LiteSpeed): nao deixa ler a pasta do Git pela internet.
+# Hostinger (Apache/LiteSpeed)
+
+# Nao deixa ler a pasta do Git pela internet.
 RedirectMatch 404 /\.git
+
+# Um endereco so: www vai para o dominio sem www, e /index.html vai para /.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.rgrtec\.com\.br$ [NC]
+RewriteRule ^(.*)$ https://rgrtec.com.br/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# Pagina de erro com a marca.
+ErrorDocument 404 /404.html
+
+# Nao serve arquivos que nao sao do site.
+<FilesMatch "\.(zip|md|bak|log|sql|ini|ya?ml)$">
+  Require all denied
+</FilesMatch>
+
+# Cabecalhos de seguranca. A politica de conteudo so libera o proprio site
+# e o servico do formulario (api.web3forms.com).
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=300"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Cache: CSS e JS levam ?v=codigo no endereco, entao podem ficar guardados por mais tempo.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+</IfModule>

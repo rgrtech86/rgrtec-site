@@ -3,9 +3,14 @@
 !/.gitignore
 !/.htaccess
 !/index.html
+!/404.html
+!/privacidade.html
 !/css/
 !/js/
 !/img/
+!/fonts/
+!/favicon.ico
+!/manifest.webmanifest
 !/robots.txt
 !/sitemap.xml
 !/google*.html
